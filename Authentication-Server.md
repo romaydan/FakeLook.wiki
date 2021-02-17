@@ -24,7 +24,7 @@ reset user password
 ## IFakeLookAuthService 
 responsible for signin, signup and password change with the user's email and password.
 
-- resetPassword(email: string, newPassword: string, cofrimNewPassowrd: string): Promise<boolean>
+- resetPassword(email: string, oldPassword: string, newPassword: string, cofrimNewPassowrd: string): Promise<boolean>
 - signIn(email: string, password: string) => Promise<string>
 - signUp(email: string, password: string, confirmPassword: string) => Promise<string>
 
