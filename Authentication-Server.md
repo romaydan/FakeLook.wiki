@@ -42,28 +42,19 @@ responsible for signing JWT for the user's use.
 - verifyToken(token: string): object | string
 
 # Repositories interfaces
-## IFakeLookRepository
-responsible for querying the database for fakeLookUser table.
+## IUserRepository
+responsible for querying the database for users table.
 
 - addUser(user: IFakeLookUser): Promise<IFakeLookUser>
-- getByEmail(email: string): Promise<IFakeLookUser>
+- getByUserCredential(credential: string): Promise<IFakeLookUser>
 - getUsersById(ids: string[]): Promise<IFakeLookUser[]>
 - removeUserById(userId: string): Promise<boolean>
 - UpdateUser(user: IFakeLookUser): Promise<boolean>
 
-## IFacebookRepository
-responsible for querying the database for facebookUser table.
-
-- addUser(user: IFacebookUser): Promise<IFacebookUser>
-- getByUserId(userId: string): Promise<IFacebookUser>
 
 # Models
-## FakeLookUser
+## User
 - id: string
-- email: string
+- credential: string
 - password: string
 - isEditable: boolean
-
-## FacebookUser
-- id: string
-- facebookId: string
