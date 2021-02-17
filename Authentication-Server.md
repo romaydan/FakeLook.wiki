@@ -20,3 +20,19 @@ responsible for sginin with facebook account.
 responsible for sginin with google account.
 
 - signIn(token: string) => Promise<string>
+
+# Repositories interfaces
+## IFakeLookRepository
+responsible for querying the database for fakeLookUser table.
+
+- addUser(user: IFakeLookUser): Promise<IFakeLookUser>,
+- getByEmail(email: string): Promise<IFakeLookUser>,
+- getUsersById(ids: string[]): Promise<IFakeLookUser[]>,
+- removeUserById(userId: string): Promise<boolean>,
+- UpdateUser(user: IFakeLookUser): Promise<boolean>
+
+## IFacebookRepository
+responsible for querying the database for facebookUser table.
+
+- addUser(user: IFacebookUser): Promise<IFacebookUser>,
+- getByUserId(userId: string): Promise<IFacebookUser>,
