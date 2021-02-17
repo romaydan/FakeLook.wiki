@@ -25,14 +25,14 @@ responsible for sginin with google account.
 ## IFakeLookRepository
 responsible for querying the database for fakeLookUser table.
 
-- addUser(user: IFakeLookUser): Promise<IFakeLookUser>,
-- getByEmail(email: string): Promise<IFakeLookUser>,
-- getUsersById(ids: string[]): Promise<IFakeLookUser[]>,
-- removeUserById(userId: string): Promise<boolean>,
+- addUser(user: IFakeLookUser): Promise<IFakeLookUser>
+- getByEmail(email: string): Promise<IFakeLookUser>
+- getUsersById(ids: string[]): Promise<IFakeLookUser[]>
+- removeUserById(userId: string): Promise<boolean>
 - UpdateUser(user: IFakeLookUser): Promise<boolean>
 
 ## IFacebookRepository
 responsible for querying the database for facebookUser table.
 
-- addUser(user: IFacebookUser): Promise<IFacebookUser>,
-- getByUserId(userId: string): Promise<IFacebookUser>,
+- addUser(user: IFacebookUser): Promise<IFacebookUser>
+- getByUserId(userId: string): Promise<IFacebookUser>
