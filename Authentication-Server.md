@@ -16,12 +16,15 @@ sign in/ sign up with google account
 sign with email and password
 - ### /signup
 sign up to fakelook with email and password
+- ### /reset
+change user password
 
 
 # Services interfaces
 ## IFakeLookAuthService 
-responsible for signin/signup with the user's email and password.
+responsible for signin, signup and password change with the user's email and password.
 
+- changePassword(email: string, newPassword: string, cofrimNewPassowrd: string): Promise<boolean>
 - signIn(email: string, password: string) => Promise<string>
 - signUp(email: string, password: string, confirmPassword: string) => Promise<string>
 
@@ -57,4 +60,4 @@ responsible for querying the database for users table.
 - id: string
 - credential: string
 - password: string
-- isEditable: boolean
+- isOAuthUser: boolean
