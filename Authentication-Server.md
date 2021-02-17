@@ -35,6 +35,12 @@ responsible for sginin with google account.
 
 - signIn(token: string) => Promise<string>
 
+## IJWTService
+responsible for signing JWT for the user's use.
+
+- signToken(payload: string | Buffer | object) : string,
+- verifyToken(token: string): object | string
+
 # Repositories interfaces
 ## IFakeLookRepository
 responsible for querying the database for fakeLookUser table.
