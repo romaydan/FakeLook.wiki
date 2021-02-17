@@ -56,3 +56,14 @@ responsible for querying the database for facebookUser table.
 
 - addUser(user: IFacebookUser): Promise<IFacebookUser>
 - getByUserId(userId: string): Promise<IFacebookUser>
+
+# Models
+## FakeLookUser
+- id: string
+- email: string
+- password: string
+- isEditable: boolean
+
+## FacebookUser
+- id: string
+- facebookId: string
