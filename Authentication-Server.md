@@ -6,12 +6,16 @@ Note that if you use a google account registration, you can not register with th
 
 # Routes
 ## /facebook
-- ### /signin - sign in/ sign up with facebook account
+- ### /signin
+sign in/ sign up with facebook account
 ## /google
-- ### /signin - sign in/ sign up with google account
+- ### /signin
+sign in/ sign up with google account
 ## /fakelook
-- ### /signin - sign with email and password
-- ### /signup - sign up to fakelook with email and password
+- ### /signin
+sign with email and password
+- ### /signup
+sign up to fakelook with email and password
 
 
 # Services interfaces
