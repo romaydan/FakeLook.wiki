@@ -28,7 +28,7 @@ responsible for signin/signup with the user's email and password.
 ## IFacebookAuthService 
 responsible for sginin with facebook account.
 
-- signIn(token: string, userId: string) => Promise<string>
+- signIn(token: string, facebookId: string) => Promise<string>
 
 ## IGoogleAuthService 
 responsible for sginin with google account.
