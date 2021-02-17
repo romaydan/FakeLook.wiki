@@ -5,6 +5,9 @@ The 3 services are not interchangble!
 Note that if you use a google account registration, you can not register with the same email.
 
 # Services interfaces
-## IFakeLookAuthService - responsible for signin/signup with the user's email and password.
-## IFacebookAuthService - responsible for sginin with facebook account.
-## IGoogleAuthService - responsible for sginin with google account.
+## IFakeLookAuthService 
+responsible for signin/signup with the user's email and password.
+## IFacebookAuthService 
+responsible for sginin with facebook account.
+## IGoogleAuthService 
+responsible for sginin with google account.
