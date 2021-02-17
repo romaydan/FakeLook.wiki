@@ -7,7 +7,16 @@ Note that if you use a google account registration, you can not register with th
 # Services interfaces
 ## IFakeLookAuthService 
 responsible for signin/signup with the user's email and password.
+
+- signIn(email: string, password: string) => Promise<string>
+- signUp(email: string, password: string, confirmPassword: string) => Promise<string>
+
 ## IFacebookAuthService 
 responsible for sginin with facebook account.
+
+- signIn(token: string, userId: string) => Promise<string>
+
 ## IGoogleAuthService 
 responsible for sginin with google account.
+
+- signIn(token: string) => Promise<string>
