@@ -17,19 +17,19 @@ sign with email and password
 - ### /signup
 sign up to fakelook with email and password
 - ### /reset
-change user password
+reset user password
 
 
 # Services interfaces
 ## IFakeLookAuthService 
 responsible for signin, signup and password change with the user's email and password.
 
-- changePassword(email: string, newPassword: string, cofrimNewPassowrd: string): Promise<boolean>
+- resetPassword(email: string, newPassword: string, cofrimNewPassowrd: string): Promise<boolean>
 - signIn(email: string, password: string) => Promise<string>
 - signUp(email: string, password: string, confirmPassword: string) => Promise<string>
 
 ## IFacebookAuthService 
-responsible for sginin with facebook account.
+responsible for sign in with facebook account.
 
 - signIn(token: string, facebookId: string) => Promise<string>
 
