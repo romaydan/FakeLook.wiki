@@ -19,7 +19,7 @@ sign up to fakelook with email and password
 - ### /reset
 reset user password
 ## validate
-- ## /
+- ### /
 validates JWT.
 
 
