@@ -1,7 +1,7 @@
 # Despcription
+this service handles the management of the users posts. 
 
-
-#Routes
+# Routes
 ## /posts
 - ### GET - /all?circleId
 returns all the posts related to a social circle.
