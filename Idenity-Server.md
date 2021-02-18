@@ -1,6 +1,8 @@
 # Idenity Server structure
 
-The service is in charge of CRUD operations of user on the sql database and serving them via RESTful Api
+# Description
+
+This service is in charge of CRUD operations of user on the sql database and serving them via RESTful Api
 
 ---
 
