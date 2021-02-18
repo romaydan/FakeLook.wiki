@@ -18,21 +18,19 @@
 ## SocialCircle
 - id: string
 - creatorId: string
-- name: string
+- name: string (Unique)
+- createdAt: Date
 
 #### SocialCircle relationships 
-- CircleFriend - 1 to many
+- Friend- many to many
 
-## CircleFriend
+## Friend
 - id: string
-- cicleId: string
-- friendId: string - application user id
+- userId: string - application user id.
+- friendId: string - application user id.
 
-## FriendShip
-- id: string - application user id
-- friendId - application user id
 
 ## BlockedUser
 - id: string
-- userId: string
-- blockedUserId: string
+- blockedId: string
+- blockerId: string
