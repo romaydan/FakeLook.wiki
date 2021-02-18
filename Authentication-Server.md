@@ -1,57 +1,60 @@
 # Description
-The service allows the user to authenticate in 3 ways - by register with email and password, with google oauth or facebook login. 
-At sign in the service authenticates the user and generates JWT.
-The 3 services are not interchangble!
-Note that if you use a google account registration, you can not register with the same email.
+      The service allows the user to authenticate in 3 ways - by register with email and password, with google oauth or facebook login. 
+      At sign in the service authenticates the user and generates JWT.
+      The 3 services are not interchangble!
+      Note that if you use a google account registration, you can not register with the same email.
+
+***
 
 # Routes
 ### /facebook
 - #### /signin
-   sign in/ sign up with facebook account
+       sign in/ sign up with facebook account
 ### /google
 - #### /signin
-   sign in/ sign up with google account
+      sign in/ sign up with google account
 ### /fakelook
 - #### /signin
-   sign with email and password
+      sign with email and password
 - #### /signup
-   sign up to fakelook with email and password
-***
-
+      sign up to fakelook with email and password
 - #### /reset
-   reset user password
+      reset user password
 ### /validate
 - #### /
-   validates JWT.
+      validates the JWT.
 
+***
 
 # Services interfaces
 ## IFakeLookAuthService 
-responsible for signin, signup and password change with the user's email and password.
+ > responsible for signin, signup and password change with the user's email and password.
 
 - resetPassword(email: string, oldPassword: string, newPassword: string, cofrimNewPassowrd: string): Promise<boolean>
 - signIn(email: string, password: string) => Promise<string>
-- signUp(email: string, password: string, confirmPassword: string) => Promise<string>
+ - signUp(email: string, password: string, confirmPassword: string) => Promise<string>
 
 ## IFacebookAuthService 
-responsible for sign in with facebook account.
+> responsible for sign in with facebook account.
 
 - signIn(token: string, facebookId: string) => Promise<string>
 
 ## IGoogleAuthService 
-responsible for sginin with google account.
+> responsible for sginin with google account.
 
-- signIn(token: string) => Promise<string>
+ - signIn(token: string) => Promise<string>
 
 ## IJWTService
-responsible for signing JWT for the user's use.
+ > responsible for signing JWT for the user's use.
 
-- signToken(payload: string | Buffer | object) : string,
-- validateToken(token: string): object | string
+ - signToken(payload: string | Buffer | object) : string,
+ - validateToken(token: string): object | string
+
+***
 
 # Repositories interfaces
 ## IUserRepository
-responsible for querying the database for users table.
+> responsible for querying the database for users table.
 
 - addUser(user: IFakeLookUser): Promise<IUser>
 - getByUserIdentifier(identifier: string): Promise<IUser>
@@ -59,6 +62,7 @@ responsible for querying the database for users table.
 - removeUserById(userId: string): Promise<boolean>
 - UpdateUser(user: IFakeLookUser): Promise<boolean>
 
+***
 
 # Models
 ## User
