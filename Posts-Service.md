@@ -40,7 +40,7 @@ responsible for the management of posts (add, delete, update)
 ## IPostRepository
 responsible for querying the database for posts table.
 - addPost(post: IPost): Promise<IPost>;
-- getAllPosts(): Promise<IPost[]>;
+- getAllPosts(circleId: string): Promise<IPost[]>;
 - getFilteredPosts(friendsFilter: string[], tagFilter: string[]): Promise<IPost[]>
 - updatePostTags(postId: string, tags: ITag[]): Promise<boolean>
 - updatePostUserTags(postId: string, tags: IUserTag[]): Promise<boolean>
