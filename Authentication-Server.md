@@ -52,7 +52,7 @@ responsible for signing JWT for the user's use.
 responsible for querying the database for users table.
 
 - addUser(user: IFakeLookUser): Promise<IUser>
-- getByUserCredential(credential: string): Promise<IUser>
+- getByUserIdentifier(identifier: string): Promise<IUser>
 - getUsersById(ids: string[]): Promise<IUser[]>
 - removeUserById(userId: string): Promise<boolean>
 - UpdateUser(user: IFakeLookUser): Promise<boolean>
