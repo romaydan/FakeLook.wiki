@@ -5,21 +5,21 @@ The 3 services are not interchangble!
 Note that if you use a google account registration, you can not register with the same email.
 
 # Routes
-## /facebook
-- ### /signin
+### /facebook
+- #### /signin
    sign in/ sign up with facebook account
-## /google
-- ### /signin
+### /google
+- #### /signin
    sign in/ sign up with google account
-## /fakelook
-- ### /signin
+### /fakelook
+- #### /signin
    sign with email and password
-- ### /signup
+- #### /signup
    sign up to fakelook with email and password
-- ### /reset
+- #### /reset
    reset user password
-## validate
-- ### /
+### validate
+- #### /
    validates JWT.
 
 
