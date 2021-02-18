@@ -61,6 +61,6 @@ responsible for querying the database for users table.
 # Models
 ## User
 - id: string
-- credential: string
+- identifier: string
 - password: string
 - isOAuthUser: boolean
