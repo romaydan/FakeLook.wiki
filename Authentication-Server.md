@@ -7,20 +7,20 @@ Note that if you use a google account registration, you can not register with th
 # Routes
 ## /facebook
 - ### /signin
-sign in/ sign up with facebook account
+   sign in/ sign up with facebook account
 ## /google
 - ### /signin
-sign in/ sign up with google account
+   sign in/ sign up with google account
 ## /fakelook
 - ### /signin
-sign with email and password
+   sign with email and password
 - ### /signup
-sign up to fakelook with email and password
+   sign up to fakelook with email and password
 - ### /reset
-reset user password
+   reset user password
 ## validate
 - ### /
-validates JWT.
+   validates JWT.
 
 
 # Services interfaces
@@ -64,3 +64,4 @@ responsible for querying the database for users table.
 - identifier: string
 - password: string
 - isOAuthUser: boolean
+
