@@ -20,7 +20,7 @@ Note that if you use a google account registration, you can not register with th
       sign up to fakelook with email and password
 - #### /reset
       reset user password
-### /validate
+### /validate?access_token
 - #### /
       validates the JWT.
 
