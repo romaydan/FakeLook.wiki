@@ -18,4 +18,13 @@ updates the friends list of the supplied post.
 
 
 #Repostiories interfaces
-IPostRepository
+##IPostRepository
+responsible for querying the database for posts table.
+- addPost(post: IPost): Promise<IPost>;
+- getAllPosts(): Promise<IPost[]>;
+- getFilteredPosts(friendsFilter: string[], tagFilter: string[]): Promise<IPost[]>
+- updateTags(postId: string, tags: ITag[]): Promise<boolean>
+- updateUserTags(postId: string, tags: IUserTag[]): Promise<boolean>
+- removePost(postId): Prmoise<boolean>
+- updatePost(post: IPost): Promise<boolean>
+
