@@ -1,5 +1,5 @@
 # Despcription
-      this service handles the management of the users posts. 
+responsible for all CRUD actions related to posts.
 ***
 
 # Routes
