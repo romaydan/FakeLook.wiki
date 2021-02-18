@@ -13,8 +13,11 @@ removes a post using the post id, only if it is the post's owner.
 updates the tags list of the supplied post.
 - ### PUT - /update/friends?postId
 updates the friends list of the supplied post.
-
-#Services interfaces
+- ### PUT - /like/add?postId
+adds a like to the supplied post.
+- ### PUT - /like/remove?postId
+removes the like to the supplied post.
+- ### Description
 
 
 # Repostiories interfaces
@@ -23,8 +26,43 @@ responsible for querying the database for posts table.
 - addPost(post: IPost): Promise<IPost>;
 - getAllPosts(): Promise<IPost[]>;
 - getFilteredPosts(friendsFilter: string[], tagFilter: string[]): Promise<IPost[]>
-- updateTags(postId: string, tags: ITag[]): Promise<boolean>
-- updateUserTags(postId: string, tags: IUserTag[]): Promise<boolean>
+- updatePostTags(postId: string, tags: ITag[]): Promise<boolean>
+- updatePostUserTags(postId: string, tags: IUserTag[]): Promise<boolean>
+- addLikeToPost(userId: string, postId: string): Promise<boolean>
+- removeLikeToPost(userId: string, postId: string): Promise<boolean>
 - removePost(postId): Prmoise<boolean>
 - updatePost(post: IPost): Promise<boolean>
 
+# Models
+## Post
+- id: string (PK)
+- imageUrl: string 
+- location: Geo
+- textContent: string
+- showTo : enum (All, FollowersOnly)
+
+### relationships
+- Tags: many to many
+- UserTag: 1 to many
+- Like: 1 to many  
+- Comment: 1 to many
+
+## Tag
+- id: string
+- content: string
+
+## UserTag
+- id: string (PK)
+- userId: string
+- postId: (PK)
+
+## Like
+- id: string (PK)
+- postId: string (FK)
+- userId: string
+
+## Comment
+- id: string (PK)
+- textContent: string
+- userId: string
+- postId: (FK)
