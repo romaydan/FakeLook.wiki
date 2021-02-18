@@ -15,10 +15,10 @@ Note that if you use a google account registration, you can not register with th
 - #### /signin
    sign with email and password
 - #### /signup
-   sign up to fakelook with email and password
+   `sign up to fakelook with email and password`
 - #### /reset
    reset user password
-### validate
+### /validate
 - #### /
    validates JWT.
 
