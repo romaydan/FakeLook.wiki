@@ -1,5 +1,5 @@
 # Despcription
-responsible for all CRUD actions related to posts.
+responsible for all CRUD operations related to posts.
 ***
 
 # Routes
