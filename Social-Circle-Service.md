@@ -20,7 +20,7 @@
 - creatorId: string
 - name: string
 
-### SocialCircle relationships 
+#### SocialCircle relationships 
 - CircleFriend - 1 to many
 
 ## CircleFriend
@@ -32,3 +32,7 @@
 - id: string - application user id
 - friendId - application user id
 
+## BlockedUser
+- id: string
+- userId: string
+- blockedUserId: string
