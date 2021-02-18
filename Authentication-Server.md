@@ -18,6 +18,9 @@ sign with email and password
 sign up to fakelook with email and password
 - ### /reset
 reset user password
+## validate
+- ## /
+validates JWT.
 
 
 # Services interfaces
@@ -42,7 +45,7 @@ responsible for sginin with google account.
 responsible for signing JWT for the user's use.
 
 - signToken(payload: string | Buffer | object) : string,
-- verifyToken(token: string): object | string
+- validateToken(token: string): object | string
 
 # Repositories interfaces
 ## IUserRepository
