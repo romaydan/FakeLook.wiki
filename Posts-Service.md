@@ -17,8 +17,8 @@ updates the friends list of the supplied post.
 #Services interfaces
 
 
-#Repostiories interfaces
-##IPostRepository
+# Repostiories interfaces
+## IPostRepository
 responsible for querying the database for posts table.
 - addPost(post: IPost): Promise<IPost>;
 - getAllPosts(): Promise<IPost[]>;
