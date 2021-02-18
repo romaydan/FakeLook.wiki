@@ -19,6 +19,22 @@ adds a like to the supplied post.
 removes the like to the supplied post.
 - ### Description
 
+# Services interfaces
+## IPostDeliverService
+responsible to retrieve posts with all accompanying data
+- getAllPosts(): Promise<IPost[]>
+- getFilteredPosts(friendsFilter?: string[], tagsFilter?: string[]): Promise<IPost[]>
+- getPostDataById(postId: string): Promise<IPost>
+
+## IPostManagerService
+responsible for the management of posts (add, delete, update)
+- addPost(post: IPost): Promise<string>
+- updatePostTags(postId: string, tags: ITag[]): Promise<boolean>
+- updatePostUserTags(postId: string, tags: IUserTag[]): Promise<boolean>
+- addLikeToPost(userId: string, postId: string): Promise<boolean>
+- removeLikeToPost(userId: string, postId: string): Promise<boolean>
+- removePost(postId): Prmoise<boolean>
+- updatePost(post: IPost): Promise<boolean>
 
 # Repostiories interfaces
 ## IPostRepository
