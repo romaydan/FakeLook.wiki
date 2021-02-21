@@ -66,6 +66,11 @@ Note that if you use a google account registration, you can not register with th
 - removeUserById(userId: string): Promise<boolean>
 - UpdateUser(user: IFakeLookUser): Promise<boolean>
 
+## IBlackListRepository
+> responsible for CRUD operations in the blacklsit table.
+- blackListToken(token): Promise<boolean>
+- isBlackListed(token): Promise<boolean>
+
 ***
 
 # Models
@@ -75,3 +80,6 @@ Note that if you use a google account registration, you can not register with th
 - password: string
 - isOAuthUser: boolean
 
+## RefreshToken
+- id: number
+- token: string
