@@ -54,6 +54,14 @@ Note that if you use a google account registration, you can not register with th
  - signToken(payload: string | Buffer | object) : string,
  - validateToken(token: string): object | string
 
+## IBlackListService
+> responsible for blacklisting a refresh token
+- blackListToken(token): Promise<boolean>
+- isBlackedListed(token: string): Promise<boolean>
+
+## IEmailValidator
+> validates an email
+- validate(email: string): Promise<boolean>
 ***
 
 # Repositories interfaces
