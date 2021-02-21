@@ -7,22 +7,26 @@ Note that if you use a google account registration, you can not register with th
 ***
 
 # Routes
-### /facebook
+### /auth/facebook
 - #### /signin
        sign in/ sign up with facebook account
-### /google
+### /auth/google
 - #### /signin
       sign in/ sign up with google account
-### /fakelook
+### /auth/fakelook
 - #### /signin
       sign with email and password
 - #### /signup
       sign up to fakelook with email and password
 - #### /reset
       reset user password
-### /validate?access_token
-- #### /
-      validates the JWT.
+### /auth
+- #### /validate
+      validates the JWT access token.
+- #### /refresh
+      refreshes the JWT access token.
+- #### /logout
+      remvoes the JWT refresh token.
 
 ***
 
