@@ -52,7 +52,7 @@ Note that if you use a google account registration, you can not register with th
  > responsible for signing JWT for the user's use.
 
  - signToken(payload: string | Buffer | object) : string,
- - validateToken(token: string): object | string
+ - validateToken(token: string): object
 
 ## IBlackListService
 > responsible for blacklisting a refresh token
@@ -61,7 +61,7 @@ Note that if you use a google account registration, you can not register with th
 
 ## IEmailValidator
 > validates an email
-- validate(email: string): Promise<boolean>
+- validate(email: string): boolean
 ***
 
 # Repositories interfaces
