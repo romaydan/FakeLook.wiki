@@ -20,6 +20,18 @@
 | /block           | block other user            | PATCH  | userId,blockedId   | -      |          |
 | /unblock         | unblock other user          | PATCH  | userId,blockedId   | -      |          |
 
+##Groups
+
+| Route         | Description             | Type   | Body                | Params  | Return |
+| ------------- | ----------------------- | ------ | ------------------- | ------- | ------ |
+| /:groupId     | return group by id      | GET    | -                   | groupId |        |
+| /user/:userId | remove friend           | GET    |                     | -userId |        |
+| /             | add new group           | POST   | userId,name         | -       |        |
+| /:groupId     | delete group by id      | DELETE | -                   | userId  |        |
+| /name         | change group's name     | PUT    | groupId,userId,name | -       |        |
+| /addFriend    | decline friend request  | PUT    | groupId,userId      | -       |        |
+| /removeFriend | get user's blocked user | GET    | groupId,friendId    |         |        |
+
 # Services interfaces
 
 ## IFriendsService
