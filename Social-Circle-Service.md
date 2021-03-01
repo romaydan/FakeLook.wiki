@@ -1,78 +1,114 @@
 # Description
 
-***
+---
 
 # Routes
-### /friends
-#### POST /request
-request to be friends with another user
-#### PUT /response
-response to friend request from another user.
-#### GET /all
-returns all the user's friends
-#### POST /block
-block another user
 
-### /groups
-#### GET /all
-returns all the user's groups
-#### POST /create
-create a new group
-#### DELETE /remove?groupId
-remove a group
-#### GET /:groupId/friends
-get all the friends associated with this group
-#### PUT /:groupId/friends/add
-add friends to the group
-#### PUT /:groupId/friends/remove
-remove friends from the group
+##Friends
 
-***
+| Route            | Description                 | Type   | Body               | Params | Return   |
+| ---------------- | --------------------------- | ------ | ------------------ | ------ | -------- |
+| /:UserId         | return users friends ids    | GET    | -                  | userId | string[] |
+| /                | remove friend               | DELETE | userId,friendId    | -      |          |
+|                  |                             |        |                    |        |          |
+| /request/:userId | return users friendRequests | GET    | -                  | userId | string[] |
+| /request         | add new friend request      | POST   | userId,recepientId | -      |          |
+| /accpet          | accepts friend request      | PUT    | userId,recepientId | -      |          |
+| /decline         | decline friend request      | PUT    | -                  | -      |          |
+|                  |                             |        |                    |        |          |
+| /block/:id       | get user's blocked user     | GET    | -                  | userId |          |
+| /block           | block other user            | PATCH  | userId,blockedId   | -      |          |
+| /unblock         | unblock other user          | PATCH  | userId,blockedId   | -      |          |
 
 # Services interfaces
-IFriendsService
 
-***
+## IFriendsService
+
+- getUsersFriends(userId: string): Promise<IFriend[]>
+- removeFriend(userId: string, friendId): Promise<boolean>
+
+## IGroupsService
+
+- addNewGroup(creatorId: string, name: string): Promise<IGroup>
+- removeGroup(groupId: string): Promise<boolean>
+- getGroup(groupId: string): Promise<IGroup>
+- getUsersGroups(userId: string): Promise<IGroup[]>
+- addUserToGroup(groupId: string, userId: string): Promise<boolean>
+- removeUserFromGroup(groupId: string, userId: string): Promise<boolean>
+- updateGroupName(groupId: string, name: string, creatorId: string): Promise<IGroup>
+
+## IBlockUserService
+
+- blockUser(userId: string, blockId: string): Promise<IBlockedUser>
+- unblockUser(userId: string, blockId: string): Promise<boolean>
+- getUsersBlockedUsers(userId: string): Promise<IBlockedUser[]>
+  IGroupsService
+
+## IFriendRequestService
+
+- newFriendRequest(fromId: string, toId: string): Promise<IFriendRequest>
+- acceptFriendRequest(fromId: string, toId: string)
+- declineFriendRequest(fromId: string, toId: string)
+- getUsersFriendRequests(userId: string): Promise<IFriendRequest[]>
+
+---
 
 # Repositories interfaces
+
 ## IFriendRepository
+
 - addFriend(userAId: string, userBId: string): Promise<IFriend>
-- removeFriend(UserAId: string, userBId, string): Promise<boolean>
 - getUserFriends(userId: string): Promise<IFriend[]>
+- deleteFriend(UserAId: string, userBId, string): Promise<number>
 
 ## IFriendRequestRepository
-- getAllUserRequests(userId: string): Promise<IRequest[]>
+
+- getUsersFriendRequests(userId: string): Promise<IRequest[]>
 - addFriendsRequest(fromId: string, toId: string): Promise<IRequest>
 - removeFriendsRequest(fromId: string, toId: string): Promise<boolean>
-- isRequest(userAId: string, userBId: string): Promise<boolean>
+- validateFriendRequestNotExists(userAId: string, userBId: string): Promise<boolean>
 
 ## IBlockListRepository
+
 - addBlockToList(blockerId: string, blockedId: string): Promise<boolean>
 - removeBlockFromList(blockerId: string, blockedId: string): Promise<boolean>
-- isUserBlockedBy(userAId: string, userBId: string): Promise<boolean>
-***
+- getUsersBlockedUsers(userId: string): Promise<IBlockedUser[]>;
+- BlockUsersExists(userAId: string, userBId: string): Promise<boolean>
+
+## IGroupsRepository
+
+- addGroup(group: IGroup): Promise<IGroup>
+- removeGroup(groupId: string): Promise<number>
+- getGroup(groupId: string): Promise<IGroup>
+- getUsersGroups(userId: string): Promise<IGroup[]>
+- addFriendToGroup(groupId: string, friendId: string): Promise<boolean>
+- removeFriendFromGroup(groupId: string, friendId: string): Promise<boolean>
+- updateGroup(groupId: string, group: IGroup): Promise<IGroup>
+- checkIfNameValid(name: string): Promise<boolean>
 
 # Models
-## SocialCircle
+
+## Group
+
 - id: string
 - creatorId: string
 - name: string (Unique)
 - createdAt: Date
 
-#### SocialCircle relationships 
-- Friend- many to many
-
 ## Friend
+
 - id: string
 - userId: string - application user id.
 - friendId: string - application user id.
 
 ## BlockedUser
+
 - id: string
 - blockedId: string
 - blockerId: string
 
 ## FriendRequest
+
 - id: string
-- fromId: string
-- toId: string
+- senderId: string
+- recipientId: string
