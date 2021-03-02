@@ -22,15 +22,15 @@
 
 ##Groups
 
-| Route         | Description             | Type   | Body                | Params  | Return |
-| ------------- | ----------------------- | ------ | ------------------- | ------- | ------ |
-| /:groupId     | return group by id      | GET    | -                   | groupId |        |
-| /user/:userId | remove friend           | GET    |                     | -userId |        |
-| /             | add new group           | POST   | userId,name         | -       |        |
-| /:groupId     | delete group by id      | DELETE | -                   | userId  |        |
-| /name         | change group's name     | PUT    | groupId,userId,name | -       |        |
-| /addFriend    | decline friend request  | PUT    | groupId,userId      | -       |        |
-| /removeFriend | get user's blocked user | GET    | groupId,friendId    |         |        |
+| Route         | Description              | Type   | Body                      | Params  | Return |
+| ------------- | ------------------------ | ------ | ------------------------- | ------- | ------ |
+| /:groupId     | return group by id       | GET    | -                         | groupId |        |
+| /user/:userId | remove friend            | GET    |                           | userId  |        |
+| /             | add new group            | POST   | userId, name              | -       |        |
+| /:groupId     | delete group by id       | DELETE | userId                    | groupId |        |
+| /name         | change group's name      | PUT    | groupId, userId, name     | -       |        |
+| /addFriend    | remove friend to group   | PUT    | groupId, userId, friendId | -       |        |
+| /removeFriend | remove friend from group | GET    | groupId, userId, friendId |         |        |
 
 # Services interfaces
 
