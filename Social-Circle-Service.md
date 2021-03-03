@@ -4,7 +4,7 @@
 
 # Routes
 
-##Friends
+## Friends
 
 | Route            | Description                 | Type   | Body               | Params | Return   |
 | ---------------- | --------------------------- | ------ | ------------------ | ------ | -------- |
@@ -20,7 +20,7 @@
 | /block           | block other user            | PATCH  | userId,blockedId   | -      |          |
 | /unblock         | unblock other user          | PATCH  | userId,blockedId   | -      |          |
 
-##Groups
+## Groups
 
 | Route         | Description              | Type   | Body                      | Params  | Return |
 | ------------- | ------------------------ | ------ | ------------------------- | ------- | ------ |
