@@ -29,8 +29,8 @@
 | /             | add new group            | POST   | userId, name              | -       |        |
 | /:groupId     | delete group by id       | DELETE | userId                    | groupId |        |
 | /name         | change group's name      | PUT    | groupId, userId, name     | -       |        |
-| /addFriend    | remove friend to group   | PUT    | groupId, userId, friendId | -       |        |
-| /removeFriend | remove friend from group | GET    | groupId, userId, friendId |         |        |
+| /addFriend    | add friend to group      | PUT    | groupId, userId, friendId | -       |        |
+| /removeFriend | remove friend from group | PUT    | groupId, userId, friendId |         |        |
 
 # Services interfaces
 
